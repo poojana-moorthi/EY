@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tata Capital Smart Loan Assistant - AI Solution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Colors based on Tata Capital Branding */
+        .tc-blue { background-color: #003D7A; } /* Deep Blue */
+        .tc-gold { background-color: #FFC72C; } /* Gold/Yellow */
+        .tc-text-gold { color: #FFC72C; }
+        .tc-border-gold { border-color: #FFC72C; }
+        .tc-text-blue { color: #003D7A; }
+
+        /* Custom Font and Styling */
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Hero Section Gradient Background */
+        .hero-gradient {
+            background: linear-gradient(135deg, #003D7A 0%, #001F3D 100%);
+        }
+
+        /* Responsive Flow Line */
+        .flow-line {
+            position: absolute;
+            width: 2px;
+            background-color: #FFC72C;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        @media (min-width: 768px) {
+            .flow-line {
+                width: 100%;
+                height: 2px;
+                top: 50%;
+                left: 0;
+                bottom: auto;
+                transform: translateY(-50%);
+            }
+        }
+
+        /* Custom Scrollbar for Chat */
+        #chat-messages::-webkit-scrollbar {
+            width: 8px;
+            border-radius: 4px;
+        }
+        #chat-messages::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 61, 122, 0.5); /* Semi-transparent deep blue */
+            border-radius: 4px;
+        }
+        #chat-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Navbar -->
+    <header class="shadow-md bg-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-xl font-extrabold tc-text-blue">
+                TATA CAPITAL <span class="tc-text-gold">AI</span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-600 hover:tc-text-blue transition duration-150">Home</a>
+                <a href="#about" class="text-gray-600 hover:tc-text-blue transition duration-150">About AI</a>
+                <a href="#orchestration" class="text-gray-600 hover:tc-text-blue transition duration-150">Orchestration</a>
+                <a href="#chatbot" class="px-4 py-1 rounded-full tc-gold text-white font-semibold shadow-md hover:shadow-lg transition duration-300">Start Chat</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. Home Page (Hero Section) -->
+    <section id="home" class="hero-gradient text-white py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex flex-col md:flex-row items-center">
+                
+                <!-- Text Content -->
+                <div class="md:w-1/2 md:text-left mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
+                        Your Personal Loan, <span class="tc-text-gold">Simplified by AI</span>
+                    </h1>
+                    <p class="mt-4 text-xl md:text-2xl font-light text-gray-200">
+                        Chat with Tata Capital’s Smart Loan Assistant to get instant, verified approvals powered by a multi-agent system.
+                    </p>
+                    <a href="#chatbot" class="mt-8 inline-block px-10 py-4 rounded-xl tc-gold text-tc-blue font-bold text-lg shadow-2xl hover:bg-yellow-400 transition duration-300 transform hover:scale-105">
+                        Start Chat Now
+                    </a>
+                </div>
+
+                <!-- Banner Image Placeholder (Abstract AI Visual) -->
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="w-full max-w-sm h-64 md:h-80 bg-gray-900 rounded-2xl shadow-xl p-8 border-2 border-tc-gold/50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10">
+                            <!-- Abstract Neural Network/Digital Wave -->
+                            <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                                <circle cx="100" cy="100" r="80" fill="none" stroke="#FFC72C" stroke-width="2" opacity="0.1" />
+                                <path d="M 50 100 C 70 50, 130 50, 150 100 S 130 150, 100 150 S 70 150, 50 100" fill="#003D7A" opacity="0.3" filter="url(#glow)"/>
+                                <circle cx="50" cy="100" r="5" fill="#FFC72C" />
+                                <circle cx="150" cy="100" r="5" fill="#FFC72C" />
+                                <circle cx="100" cy="150" r="5" fill="#FFC72C" />
+                            </svg>
+                        </div>
+                        <p class="text-2xl font-semibold z-10 text-gray-300">AI Assistant Online</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold tc-text-blue mb-4 text-center">About the Smart Loan Assistant</h2>
+            <p class="text-center text-gray-600 mb-16 max-w-3xl mx-auto">
+                **Tata Capital** is one of India's leading Non-Banking Financial Companies (NBFC), offering comprehensive solutions across personal, home, and vehicle loans. Our new Smart Loan Assistant leverages advanced AI to provide unprecedented speed and accuracy.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">The Power of Multi-Agent Orchestration</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Unlike simple chatbots, our solution uses a sophisticated **Master Agent** to oversee the entire loan application journey. This Master Agent dynamically assigns tasks to specialized **Worker Agents**—each responsible for a critical step in the loan approval process.
+                    </p>
+                    <ul class="mt-6 space-y-3">
+                        <li class="flex items-start">
+                            <span class="tc-text-gold mr-3 text-xl">&check;</span>
+                            <span class="text-gray-600">Faster Turnaround Times: Parallel processing by agents.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="tc-text-gold mr-3 text-xl">&check;</span>
+                            <span class="text-gray-600">Higher Accuracy: Specialized agents reduce human error in verification and underwriting.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="tc-text-gold mr-3 text-xl">&check;</span>
+                            <span class="text-gray-600">Better Customer Experience: A single, guided conversational flow.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tc-blue p-8 rounded-2xl shadow-xl text-white">
+                    <h4 class="text-xl font-bold mb-4">Master Agent Role</h4>
+                    <p class="text-gray-200">The Master Agent is the customer's conversational guide, managing dialogue, understanding intent, and routing the conversation to the appropriate Worker Agent instantly. It ensures a seamless, end-to-end process from inquiry to sanction letter generation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. AI Orchestration Explained (Flow Diagram) -->
+    <section id="orchestration" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold tc-text-blue mb-16">The AI Orchestration Flow</h2>
+            
+            <div class="relative flex flex-col md:flex-row justify-between items-center md:items-stretch space-y-12 md:space-y-0 md:space-x-4">
+                
+                <!-- Flow Line (Vertical on Mobile, Horizontal on Desktop) -->
+                <div class="flow-line"></div>
+
+                <!-- Flow Step Component -->
+                <div class="w-full md:w-1/5 z-10">
+                    <div class="p-4 rounded-full tc-gold mx-auto w-16 h-16 flex items-center justify-center text-3xl font-bold tc-text-blue shadow-lg">1</div>
+                    <div class="mt-4 bg-white p-6 rounded-xl shadow-lg border-t-4 border-tc-blue">
+                        <h3 class="text-xl font-semibold tc-text-blue">Customer</h3>
+                        <p class="text-sm text-gray-600 mt-2">Initiates query via chat.</p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/5 z-10">
+                    <div class="p-4 rounded-full tc-blue mx-auto w-16 h-16 flex items-center justify-center text-3xl font-bold text-white shadow-lg">2</div>
+                    <div class="mt-4 bg-white p-6 rounded-xl shadow-lg border-t-4 border-tc-gold">
+                        <h3 class="text-xl font-semibold text-gray-800">Master Agent</h3>
+                        <p class="text-sm text-gray-600 mt-2">Manages conversation, understands intent, and routes workflow.</p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/5 z-10">
+                    <div class="p-4 rounded-full tc-gold mx-auto w-16 h-16 flex items-center justify-center text-3xl font-bold tc-text-blue shadow-lg">3</div>
+                    <div class="mt-4 bg-white p-6 rounded-xl shadow-lg border-t-4 border-tc-blue">
+                        <h3 class="text-xl font-semibold text-gray-800">Sales & Verification Agents</h3>
+                        <p class="text-sm text-gray-600 mt-2">Negotiates terms, confirms KYC, and pulls existing CRM data.</p>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/5 z-10">
+                    <div class="p-4 rounded-full tc-blue mx-auto w-16 h-16 flex items-center justify-center text-3xl font-bold text-white shadow-lg">4</div>
+                    <div class="mt-4 bg-white p-6 rounded-xl shadow-lg border-t-4 border-tc-gold">
+                        <h3 class="text-xl font-semibold text-gray-800">Underwriting Agent</h3>
+                        <p class="text-sm text-gray-600 mt-2">Checks credit score, validates eligibility, and determines max loan amount.</p>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/5 z-10">
+                    <div class="p-4 rounded-full tc-gold mx-auto w-16 h-16 flex items-center justify-center text-3xl font-bold tc-text-blue shadow-lg">5</div>
+                    <div class="mt-4 bg-white p-6 rounded-xl shadow-lg border-t-4 border-tc-blue">
+                        <h3 class="text-xl font-semibold text-gray-800">Sanction Letter Agent</h3>
+                        <p class="text-sm text-gray-600 mt-2">Generates final approval letter (PDF) or detailed rejection reason.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. Chatbot Simulation Section -->
+    <section id="chatbot" class="py-20 hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-10">Experience the AI Assistant</h2>
+            <p class="text-gray-300 mb-8 max-w-2xl mx-auto">
+                Watch the multi-agent system in action. Click on the predefined scenarios below to simulate an instant loan application journey.
+            </p>
+
+            <!-- Scenario Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="startScenario('approved')" class="px-6 py-2 rounded-xl bg-green-500 text-white font-semibold hover:bg-green-600 transition duration-300 shadow-md">
+                    Approved Scenario (High Salary)
+                </button>
+                <button onclick="startScenario('rejected')" class="px-6 py-2 rounded-xl bg-red-500 text-white font-semibold hover:bg-red-600 transition duration-300 shadow-md">
+                    Rejected Scenario (Low Score)
+                </button>
+                <button onclick="startScenario('documents')" class="px-6 py-2 rounded-xl bg-indigo-500 text-white font-semibold hover:bg-indigo-600 transition duration-300 shadow-md">
+                    Documents Needed Scenario
+                </button>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-lg mx-auto border-4 border-tc-gold/50">
+                
+                <!-- Chat Header -->
+                <div class="tc-blue text-white p-4 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="relative flex h-3 w-3 mr-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <span class="font-bold">Smart Loan Assistant (Master Agent)</span>
+                    </div>
+                    <span class="text-sm text-gray-300">Online</span>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="chat-messages" class="h-96 overflow-y-auto p-4 space-y-4 text-left bg-gray-50">
+                    <!-- Initial Welcome Message -->
+                    <div class="flex justify-start">
+                        <div class="bg-gray-200 p-3 rounded-tr-xl rounded-bl-xl rounded-br-xl max-w-xs md:max-w-md shadow-sm">
+                            <p class="text-sm font-semibold tc-text-blue">Master Agent</p>
+                            <p class="text-gray-700">Hello! I am your Smart Loan Assistant. Please select a scenario below to start your personal loan application journey.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input/Scenario Controls -->
+                <div class="p-4 border-t border-gray-200">
+                    <input type="text" id="chat-input" class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-tc-gold transition duration-150" placeholder="Simulated chat input..." disabled>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Insights Dashboard (Mock) -->
+    <section id="insights" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold tc-text-blue mb-10 text-center">AI Performance Insights (Mock Dashboard)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Total Chats -->
+                <div class="bg-tc-blue text-white p-6 rounded-xl shadow-xl">
+                    <p class="text-sm opacity-80">Total Conversations</p>
+                    <p class="text-4xl font-extrabold mt-1">2,489</p>
+                    <p class="text-sm mt-2 flex items-center">
+                        <span class="text-green-400 mr-2">↑ 12%</span> Month-on-Month
+                    </p>
+                </div>
+
+                <!-- Card 2: Approval Rate -->
+                <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-tc-gold">
+                    <p class="text-sm text-gray-600">AI Approval Rate</p>
+                    <p class="text-4xl font-extrabold tc-text-blue mt-1">68.5%</p>
+                    <p class="text-sm text-gray-500 mt-2 flex items-center">
+                        <span class="text-tc-gold mr-2">→</span> Optimized for eligibility
+                    </p>
+                </div>
+
+                <!-- Card 3: Rejected Cases -->
+                <div class="bg-white p-6 rounded-xl shadow-xl border-t-4 border-red-500">
+                    <p class="text-sm text-gray-600">Rejected Cases Handled</p>
+                    <p class="text-4xl font-extrabold tc-text-blue mt-1">787</p>
+                    <p class="text-sm text-gray-500 mt-2 flex items-center">
+                        <span class="text-red-500 mr-2">↓ 5%</span> Human escalation needed
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="tc-blue text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2024 Tata Capital Limited. All rights reserved. | AI Solution Concept</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT FOR CHAT SIMULATION ---
+
+        const chatMessages = document.getElementById('chat-messages');
+        let currentScenario = null;
+        let chatStep = 0;
+        const chatDelay = 1500; // Delay for agent responses
+
+        // Agent styles
+        const agentStyles = {
+            'Master Agent': { color: 'tc-text-blue', bg: 'bg-gray-200', title: 'Master Agent' },
+            'Sales Agent': { color: 'text-indigo-600', bg: 'bg-indigo-100', title: 'Sales Agent' },
+            'Verification Agent': { color: 'text-green-600', bg: 'bg-green-100', title: 'Verification Agent' },
+            'Underwriting Agent': { color: 'text-red-600', bg: 'bg-red-100', title: 'Underwriting Agent' },
+            'Sanction Agent': { color: 'tc-text-gold', bg: 'bg-yellow-100', title: 'Sanction Letter Generator' },
+            'User': { color: 'text-white', bg: 'tc-blue', title: 'You' },
+        };
+
+        // Simulated Scenario Data
+        const scenarios = {
+            approved: [
+                { agent: 'User', message: "I want a personal loan for home renovation, ₹15,00,000." },
+                { agent: 'Master Agent', message: "Welcome! To start the process, let me route you to the Verification Agent to confirm your basic details." },
+                { agent: 'Verification Agent', message: "Thank you. I see your registered mobile is XXXXXX1234. Please confirm your city (Mumbai) and if your gross salary is above ₹80,000 per month." },
+                { agent: 'User', message: "Yes, I am in Mumbai and my salary is ₹1,10,000." },
+                { agent: 'Verification Agent', message: "Verification complete. Data matches CRM. Forwarding to Underwriting for credit check and final eligibility." },
+                { agent: 'Underwriting Agent', message: "Running real-time credit check... Score: 785 (Excellent). Eligibility: **Approved!** You are eligible for the requested amount." },
+                { agent: 'Sanction Agent', message: "Congratulations! We can offer you **₹15,00,000** at 10.99% for 60 months. Your final Sanction Letter is ready for download." },
+                { agent: 'System', message: "<a href='#' class='inline-block px-4 py-2 rounded-lg bg-green-500 text-white font-semibold hover:bg-green-600'>Download Sanction Letter (PDF)</a>" },
+            ],
+            rejected: [
+                { agent: 'User', message: "I need a loan, about ₹5,00,000." },
+                { agent: 'Master Agent', message: "Welcome! I'll connect you to Verification to quickly confirm your profile." },
+                { agent: 'Verification Agent', message: "Thank you. We confirm your city (Kolkata). Please confirm your gross salary is above ₹30,000 per month." },
+                { agent: 'User', message: "My salary is ₹25,000." },
+                { agent: 'Verification Agent', message: "Verification complete. Forwarding to Underwriting. (Note: Salary below minimum eligibility criteria)." },
+                { agent: 'Underwriting Agent', message: "Running real-time credit check... Score: 610 (Average). Given the score and the minimum salary requirement (₹30,000) for your city, we regret to inform you that your application does not meet the eligibility criteria at this time." },
+                { agent: 'Sanction Agent', message: "Unfortunately, based on the **Underwriting Agent's** assessment, the application is rejected. Reason: Minimum income threshold not met. We recommend applying again in 6 months." },
+            ],
+            documents: [
+                { agent: 'User', message: "What documents do I need for a loan of ₹10,00,000?" },
+                { agent: 'Master Agent', message: "That’s a great question. Let me consult the **Sales Agent** for the required documentation list based on your requested amount." },
+                { agent: 'Sales Agent', message: "For a ₹10,00,000 loan, we primarily need 3 things: 1. KYC (Aadhaar/PAN), 2. Address Proof, and 3. Latest 3 months' Salary Slips. Have you got these ready?" },
+                { agent: 'User', message: "I have everything except the salary slips." },
+                { agent: 'Sales Agent', message: "No problem. We can pre-process the KYC and Address Proof immediately. You can upload the Salary Slips through the secure portal link I am sending you now to complete the application." },
+                { agent: 'System', message: "<a href='#' class='inline-block px-4 py-2 rounded-lg bg-indigo-500 text-white font-semibold hover:bg-indigo-600'>Secure Document Upload Portal</a>" },
+            ]
+        };
+
+        // Function to create and append a chat bubble
+        function appendMessage(agent, message) {
+            const isUser = agent === 'User';
+            const style = isUser ? agentStyles['User'] : (agentStyles[agent] || agentStyles['Master Agent']);
+            const justifyClass = isUser ? 'justify-end' : 'justify-start';
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${justifyClass} opacity-0 transition-opacity duration-500`;
+
+            const contentDiv = document.createElement('div');
+            // User message: rounded-l-xl, rounded-tr-xl, rounded-br-xl
+            // Agent message: rounded-r-xl, rounded-bl-xl, rounded-br-xl
+            contentDiv.className = `${style.bg} p-3 max-w-xs md:max-w-md shadow-md ${isUser ? 'rounded-l-xl rounded-tr-xl rounded-br-xl' : 'rounded-r-xl rounded-bl-xl rounded-br-xl'}`;
+
+            if (!isUser) {
+                const agentTitle = document.createElement('p');
+                agentTitle.className = `text-xs font-semibold ${style.color}`;
+                agentTitle.innerHTML = style.title;
+                contentDiv.appendChild(agentTitle);
+            }
+
+            const messageText = document.createElement('p');
+            messageText.className = `${isUser ? 'text-white' : 'text-gray-700'} text-sm mt-1`;
+            // Use innerHTML to allow the System agent to inject HTML buttons/links
+            messageText.innerHTML = message;
+            contentDiv.appendChild(messageText);
+
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+
+            // Animate fade in
+            setTimeout(() => {
+                messageDiv.classList.remove('opacity-0');
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 50); // Small delay to allow element to be added
+        }
+
+        // Function to process the next step in the simulated chat
+        function processNextStep() {
+            if (!currentScenario || chatStep >= currentScenario.length) {
+                return;
+            }
+
+            const step = currentScenario[chatStep];
+            appendMessage(step.agent, step.message);
+            chatStep++;
+
+            // Continue auto-replying until a 'User' input or end of scenario
+            if (chatStep < currentScenario.length && currentScenario[chatStep].agent !== 'User' && currentScenario[chatStep].agent !== 'System') {
+                setTimeout(processNextStep, chatDelay);
+            } else if (chatStep < currentScenario.length && (currentScenario[chatStep].agent === 'User' || currentScenario[chatStep].agent === 'System')) {
+                // Wait for the "System" message (which is actually a button/link injection) to be displayed
+                setTimeout(processNextStep, chatDelay);
+            }
+        }
+
+        // Function to start a new scenario
+        function startScenario(name) {
+            // Clear chat and reset state
+            chatMessages.innerHTML = '';
+            chatStep = 0;
+            currentScenario = scenarios[name];
+
+            // Re-add initial welcome message
+            appendMessage('Master Agent', "Hello! I am your Smart Loan Assistant. Let's begin the loan application...");
+
+            // Start the sequence after a small pause
+            setTimeout(processNextStep, chatDelay);
+        }
+
+        // Initialize scroll to chat on button click
+        document.querySelector('a[href="#chatbot"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('chatbot').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.querySelector('a[href="#chatbot"].tc-gold').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('chatbot').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
